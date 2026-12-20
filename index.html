@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f0e4">
+<title>A Little Universe of Us</title>
+<!-- Sakura Memory Tree & Particle Rose Bouquet: karya asli @arpita_techai (instagram.com/arpita_techai). Dipertahankan apa adanya dan digabung di sini. -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <section class="sec" id="s0" aria-label="Welcome">
+    <div class="petals" aria-hidden="true"></div>
+    <div class="center">
+      <p class="kicker" id="wFor"></p>
+      <h1 id="wLine"></h1>
+      <button class="cta" id="begin"></button>
+      <div id="pin" aria-hidden="true">
+        <p class="ptitle">Masukkan PIN</p><p class="phint" id="pHint"></p>
+        <div id="pDots"></div>
+        <div id="pPad"></div>
+        <button class="link" id="pCancel">Kembali</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="s1" aria-label="A bouquet for you">
+    <div id="roseHost"></div>
+    <div id="env" aria-hidden="true"></div><div id="readHost"></div>
+    <div class="cap" id="roseCap"><h2></h2><p></p></div>
+  </section>
+
+  <section class="sec dark" id="s2" aria-label="Our memory tree">
+    <canvas id="gl"></canvas>
+    <div id="memoryIntro"><h1></h1><p></p></div>
+    <div id="hint"></div>
+  </section>
+
+  <section class="sec warm" id="s3" aria-label="The last message">
+    <div class="center">
+      <div id="lastLines"></div>
+      <p class="sig" id="sig"></p>
+      <div class="row"><button class="ghost" id="again">Begin again</button><button class="ghost" id="toTree">Back to the tree</button></div>
+      <p class="credit">Sakura Memory Tree &amp; Particle Rose Bouquet by <a href="https://instagram.com/arpita_techai" target="_blank" rel="noopener">@arpita_techai</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="photoModal" aria-hidden="true" role="dialog" aria-label="Foto kenangan">
+  <button class="mbtn" id="photoClose" aria-label="Tutup">&times;</button>
+  <button class="mbtn side l" id="photoPrev" aria-label="Foto sebelumnya">&#8249;</button>
+  <button class="mbtn side r" id="photoNext" aria-label="Foto berikutnya">&#8250;</button>
+  <figure id="photoCard"><img id="photoView" alt="Foto kenangan"><figcaption><h2 id="photoTitle"></h2><p id="photoMessage"></p><div id="photoDate"></div></figcaption></figure>
+</div>
+
+<nav id="nav" class="hide" aria-label="Navigasi perjalanan">
+  <button id="nHome" aria-label="Kembali ke awal"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+  <button id="nBack" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="dots"></div>
+  <button id="nNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="nReplay" aria-label="Putar ulang"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"/></svg></button>
+</nav>
+
+<div id="music" class="hide">
+  <button id="mPlay" aria-label="Putar atau jeda musik"><svg class="ip" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ia" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <div class="mpanel">
+    <div class="mt"><b id="mTitle">Music</b><button id="mPick" class="link">Pilih lagu</button></div>
+    <input type="range" id="mSeek" min="0" max="1000" value="0" aria-label="Progres lagu">
+    <div class="mv"><button id="mMute" aria-label="Bisukan"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg></button><input type="range" id="mVol" min="0" max="100" value="70" aria-label="Volume"></div>
+  </div>
+  <input type="file" id="mFile" accept="audio/*" hidden>
+</div>
+
+<div id="veil"><i></i></div>
+<script src="config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
